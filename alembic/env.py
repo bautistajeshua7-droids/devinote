@@ -26,22 +26,11 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 load_dotenv()
 
-# DATABASE_URL = os.getenv("DATABASE_URL")
-if DATABASE_URL:
-    if DATABASE_URL.startswith("postgres://"):
-        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgres://"):]
-    elif DATABASE_URL.startswith("postgresql://") and "+psycopg" not in DATABASE_URL:
-        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://"):]
-
-raw_url = os.environ["DATABASE_URL"]
-url = raw_url
-
-if url.startswith("postgres://"):
-    url = "postgresql+psycopg://" + url[len("postgres://")]
-elif url.startswith("postgresql://") and "+psycopg" not in url:
-    url = "postgresql+psycopg://" + url[len("postgresql://")]
-
-DATABASE_URL = url
+DATABASE_URL = os.environ["DATABASE_URL"]
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgres://"):]
+elif DATABASE_URL.startswith("postgresql://") and "+psycopg" not in DATABASE_URL:
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://"):]
 
 target_metadata = SQLModel.metadata
 
